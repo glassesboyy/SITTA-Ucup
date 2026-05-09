@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
 
-      if (email !== 'admin@ut.ac.id' || password !== 'admin123') {
+      if (email !== 'ucup@ut.ac.id' || password !== 'ucup123') {
         showToast("Email atau password yang Anda masukkan salah!");
       } else {
         window.location.href = 'dashboard.html';
