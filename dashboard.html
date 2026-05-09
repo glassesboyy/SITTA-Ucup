@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SITTA Universitas Terbuka</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Component -->
+  <div id="navbar-container"></div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="greeting-section animate-fade">
+      <h1 class="greeting-text" id="dynamicGreeting">Selamat datang, Admin!</h1>
+      <p style="color: var(--text-light); font-size: 1.1rem;">Pantau aktivitas distribusi dan stok bahan ajar Universitas Terbuka hari ini.</p>
+    </section>
+
+    <section class="dashboard-cards animate-fade" style="animation-delay: 0.2s;">
+      
+      <!-- Card 1 -->
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <div class="stat-info">
+          <h3>14.285</h3>
+          <p>Total Bahan Ajar (Eks)</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="stat-card">
+        <div class="stat-icon yellow">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        </div>
+        <div class="stat-info">
+          <h3>342</h3>
+          <p>Pengiriman Sedang Berjalan</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div class="stat-info">
+          <h3>1.890</h3>
+          <p>DO Selesai Bulan Ini</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Dashboard Tracking Section -->
+    <section class="glass-panel animate-fade" style="animation-delay: 0.3s; margin-bottom: 3rem;">
+      <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">Lacak Pengiriman Cepat</h2>
+      <div class="search-container" style="max-width: 100%; margin: 0 0 2rem;">
+        <form id="formTracking" style="display: flex; width: 100%; gap: 1rem;">
+          <input type="text" id="inputTracking" class="form-control" placeholder="Masukkan Nomor Delivery Order (Contoh: DO12345678)..." style="flex: 1; padding: 1rem 1.5rem; font-size: 1.1rem; border-radius: var(--radius-xl);">
+          <button type="submit" class="btn btn-primary" style="padding: 1rem 2rem; border-radius: var(--radius-xl);">Lacak</button>
+        </form>
+      </div>
+
+      <!-- Hasil Tracking (Sembunyi by default) -->
+      <div id="trackingResult" class="tracking-result">
+        <div class="tracking-grid" style="grid-template-columns: 1fr;">
+          <!-- Timeline Status (Simplified for dashboard) -->
+          <div class="tracking-card">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary-color); display: flex; align-items: center; justify-content: space-between;">
+              <span style="display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Status Pengiriman
+              </span>
+              <a href="tracking.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Lihat Detail Lengkap</a>
+            </h3>
+            
+            <!-- We need hidden detail elements so the JS function can still populate them without errors -->
+            <div style="display:none;">
+              <span id="trackNama"></span><span id="trackEkspedisi"></span><span id="trackResi"></span>
+              <span id="trackTanggal"></span><span id="trackJenis"></span><span id="trackTotal"></span>
+            </div>
+
+            <div class="timeline" id="trackTimeline">
+              <!-- Timeline Item di-generate secara dinamis via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

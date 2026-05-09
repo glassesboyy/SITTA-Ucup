@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Stok Bahan Ajar - SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Component -->
+  <div id="navbar-container"></div>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+    
+    <div class="stock-header animate-fade">
+      <div>
+        <h1 style="font-size: 1.8rem; color: var(--primary-color); margin-bottom: 0.2rem;">Data Stok Bahan Ajar</h1>
+        <p style="color: var(--text-light); font-size: 0.95rem;">Manajemen persediaan modul dan bahan ajar Universitas Terbuka.</p>
+      </div>
+      <button class="btn btn-primary" id="btnTambahModal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Tambah Stok
+      </button>
+    </div>
+
+    <div class="table-responsive animate-fade" style="animation-delay: 0.2s;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Kode Lokasi</th>
+            <th>Kode Barang</th>
+            <th>Nama Barang</th>
+            <th>Jenis Barang</th>
+            <th>Edisi</th>
+            <th>Stok (Eks)</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyStok">
+          <!-- Data baris akan digenerate dinamis melalui JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- Modal Tambah Stok -->
+  <div class="modal-overlay" id="modalTambahStok">
+    <div class="modal-content" style="max-width: 500px;">
+      <button class="modal-close">&times;</button>
+      <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">Tambah Data Bahan Ajar</h2>
+      
+      <form id="formTambahStok">
+        <div class="form-group">
+          <label class="form-label">Kode Lokasi</label>
+          <input type="text" id="inputKodeLokasi" class="form-control" placeholder="Contoh: LOK-01" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kode Barang</label>
+          <input type="text" id="inputKodeBarang" class="form-control" placeholder="Contoh: MKDU4110" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Barang</label>
+          <input type="text" id="inputNamaBarang" class="form-control" placeholder="Judul Buku / Modul" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jenis Barang</label>
+          <input type="text" id="inputJenisBarang" class="form-control" placeholder="Jenis / Program Studi" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Edisi</label>
+          <input type="number" id="inputEdisi" class="form-control" placeholder="1" min="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jumlah Stok (Eksemplar)</label>
+          <input type="number" id="inputStok" class="form-control" min="0" value="0" required>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="button" class="btn btn-outline modal-close" style="flex: 1; position: relative; top: 0; right: 0;">Batal</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

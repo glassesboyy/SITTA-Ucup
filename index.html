@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - SITTA Universitas Terbuka</title>
+  <meta name="description" content="Sistem Informasi Bahan Ajar Universitas Terbuka">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-container glass-panel animate-fade">
+      <div class="login-header">
+        <!-- Menggunakan tag img untuk logo ut sesuai permintaan -->
+        <img src="assets/logo-ut.png" alt="Logo Universitas Terbuka" class="login-logo" id="logoUT" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iIzAwNGVhMiIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZmVjMjBmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VVDwvdGV4dD48L3N2Zz4='">
+        <h1 class="login-title">SITTA UT</h1>
+        <p class="login-subtitle">Sistem Informasi Bahan Ajar</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="Masukkan email anda" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="Masukkan password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          Login
+        </button>
+
+        <div class="login-actions">
+          <a href="#" id="btnLupaPassword">Lupa Password?</a>
+          <a href="#" id="btnDaftar">Daftar Akun Baru</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Lupa Password -->
+  <div class="modal-overlay" id="modalLupaPassword">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2 style="margin-bottom: 1rem; color: var(--primary-color);">Lupa Password</h2>
+      <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem;">Masukkan email Anda untuk menerima tautan reset password.</p>
+      <form onsubmit="event.preventDefault(); alert('Tautan reset password telah dikirim ke email Anda.'); this.closest('.modal-overlay').classList.remove('active');">
+        <div class="form-group">
+          <label class="form-label">Email Terdaftar</label>
+          <input type="email" class="form-control" placeholder="email@ut.ac.id" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Tautan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Daftar -->
+  <div class="modal-overlay" id="modalDaftar">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2 style="margin-bottom: 1rem; color: var(--primary-color);">Daftar Akun</h2>
+      <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem;">Silakan lengkapi data berikut untuk mendaftar ke sistem SITTA.</p>
+      <form onsubmit="event.preventDefault(); alert('Pendaftaran berhasil! Menunggu verifikasi admin.'); this.closest('.modal-overlay').classList.remove('active');">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Daftar Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
