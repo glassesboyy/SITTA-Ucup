@@ -67,23 +67,50 @@
 
       <!-- Hasil Tracking (Sembunyi by default) -->
       <div id="trackingResult" class="tracking-result">
-        <div class="tracking-grid" style="grid-template-columns: 1fr;">
-          <!-- Timeline Status (Simplified for dashboard) -->
+        <div class="tracking-grid">
+          
+          <!-- Info Detail -->
+          <div class="tracking-card">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Detail Pesanan
+            </h3>
+            <div class="tracking-detail-item">
+              <span class="tracking-label">Nama Mahasiswa</span>
+              <span class="tracking-value" id="trackNama">-</span>
+            </div>
+            <div class="tracking-detail-item">
+              <span class="tracking-label">Ekspedisi</span>
+              <span class="tracking-value" id="trackEkspedisi">-</span>
+            </div>
+            <div class="tracking-detail-item">
+              <span class="tracking-label">Nomor Resi</span>
+              <span class="tracking-value" id="trackResi">-</span>
+            </div>
+            <div class="tracking-detail-item">
+              <span class="tracking-label">Tanggal Kirim</span>
+              <span class="tracking-value" id="trackTanggal">-</span>
+            </div>
+            <div class="tracking-detail-item">
+              <span class="tracking-label">Jenis Paket</span>
+              <span class="tracking-value" id="trackJenis">-</span>
+            </div>
+            <div class="tracking-detail-item">
+              <span class="tracking-label">Total Pembayaran</span>
+              <span class="tracking-value" style="color: var(--success); font-weight: 700;" id="trackTotal">-</span>
+            </div>
+          </div>
+
+          <!-- Timeline Status -->
           <div class="tracking-card">
             <h3 style="margin-bottom: 1.5rem; color: var(--primary-color); display: flex; align-items: center; justify-content: space-between;">
               <span style="display: flex; align-items: center; gap: 0.5rem;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 Status Pengiriman
               </span>
-              <a href="tracking.html" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Lihat Detail Lengkap</a>
+              <a href="tracking.html" class="btn btn-outline" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;">Halaman Tracking</a>
             </h3>
             
-            <!-- We need hidden detail elements so the JS function can still populate them without errors -->
-            <div style="display:none;">
-              <span id="trackNama"></span><span id="trackEkspedisi"></span><span id="trackResi"></span>
-              <span id="trackTanggal"></span><span id="trackJenis"></span><span id="trackTotal"></span>
-            </div>
-
             <div class="timeline" id="trackTimeline">
               <!-- Timeline Item di-generate secara dinamis via JS -->
             </div>

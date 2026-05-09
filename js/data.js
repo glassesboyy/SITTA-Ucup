@@ -5,7 +5,7 @@ const dataBahanAjar = [
     kode: "MKDU4110",
     judul: "Bahasa Indonesia",
     programStudi: "Semua Program Studi",
-    edisi: "01",
+    edisi: "1",
     stok: 1250,
     status: "Tersedia"
   },
@@ -14,7 +14,7 @@ const dataBahanAjar = [
     kode: "EKMA4111",
     judul: "Pengantar Bisnis",
     programStudi: "Manajemen",
-    edisi: "01",
+    edisi: "2",
     stok: 840,
     status: "Tersedia"
   },
@@ -22,7 +22,7 @@ const dataBahanAjar = [
     kodeLokasi: "B0003",
     kode: "ISIP4130",
     judul: "Pengantar Ilmu Hukum",
-    edisi: "01",
+    edisi: "1",
     programStudi: "Ilmu Hukum",
     stok: 15,
     status: "Kritis"
@@ -31,7 +31,7 @@ const dataBahanAjar = [
     kodeLokasi: "B0004",
     kode: "PDGK4101",
     judul: "Keterampilan Berbahasa Indonesia SD",
-    edisi: "01",
+    edisi: "3",
     programStudi: "PGSD",
     stok: 0,
     status: "Habis"
@@ -41,7 +41,7 @@ const dataBahanAjar = [
     kode: "ADPU4130",
     judul: "Pengantar Ilmu Administrasi Negara",
     programStudi: "Ilmu Administrasi Negara",
-    edisi: "01",
+    edisi: "1",
     stok: 420,
     status: "Tersedia"
   },
@@ -50,7 +50,7 @@ const dataBahanAjar = [
     kode: "PAUD4101",
     judul: "Metode Pengembangan Kognitif",
     programStudi: "PGPAUD",
-    edisi: "01",
+    edisi: "4",
     stok: 112,
     status: "Tersedia"
   }
